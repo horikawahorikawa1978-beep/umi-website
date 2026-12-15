@@ -31,87 +31,202 @@
 <link rel="stylesheet" href="style.css?v=20261106-brand-restored">
 
 <style>
-/* mormee ブランドページ専用調整 */
+
+/* mormee ブランドページ専用設定 */
 
 .mormee-brand-page .mormee-feature-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 850px;
+  margin: 0 auto;
+  border: none;
+  background: transparent;
 }
 
 .mormee-brand-page .mormee-feature-grid article {
-  padding: 30px 18px;
-  background: #fff;
+  display: grid;
+  grid-template-columns: 80px minmax(0,1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 24px 32px;
+  border: 1px solid #e4dce9;
+  background: #ffffff;
+  text-align: left;
+}
+
+.mormee-brand-page .feature-symbol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #9074ac;
 }
 
 .mormee-brand-page .mormee-feature-grid article span {
   display: block;
-  font-size: 26px;
-  font-weight: 500;
-  color: #9478B5;
-  margin-bottom: 18px;
-}
-
-.mormee-brand-page .mormee-feature-grid article h3 {
   font-size: 18px;
   font-weight: 500;
-  color: #69517F;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-  margin: 0 0 14px;
-}
-
-.mormee-brand-page .mormee-feature-grid article p {
-  font-size: 15px;
-  color: #50505B;
-  line-height: 1.9;
-  letter-spacing: 0.02em;
+  color: #80639f;
   margin: 0;
 }
 
-@media screen and (max-width: 900px) {
-  .mormee-brand-page .mormee-feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .mormee-brand-page .mormee-feature-grid article {
-    border: 1px solid #E4DCE9;
-  }
+.mormee-brand-page .feature-symbol svg {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-@media screen and (max-width: 600px) {
-  .mormee-brand-page .mormee-feature-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
+.mormee-brand-page .mormee-feature-grid article h3 {
+  font-size: 21px;
+  font-weight: 500;
+  color: #69517f;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.mormee-brand-page .mormee-feature-grid article p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #50505b;
+  margin: 0;
+}
+
+.mormee-brand-page .morning-visual {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  margin: 48px auto 0;
+}
+
+/* 美容成分 */
+
+.mormee-brand-page .mormee-ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  max-width: 850px;
+  gap: 16px;
+  margin: 0 auto;
+}
+
+.mormee-brand-page .mormee-ingredient-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 28px 14px;
+  min-height: 185px;
+  box-sizing: border-box;
+  background: #fcfafd;
+  border: 1px solid #e4dce9;
+  text-align: center;
+}
+
+.mormee-brand-page .ingredient-symbol {
+  color: #9074ac;
+  margin-bottom: 18px;
+}
+
+.mormee-brand-page .ingredient-symbol svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mormee-brand-page .mormee-ingredient-grid article h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #69517f;
+  margin: 0 0 10px;
+}
+
+.mormee-brand-page .mormee-ingredient-grid article p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #50505b;
+  margin: 0;
+}
+
+.mormee-brand-page .mormee-section-heading > p:not(.mormee-section-kicker) {
+  font-size: 16px;
+  color: #50505b;
+  line-height: 1.9;
+}
+
+.mormee-brand-page .mormee-ingredient-note {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #66616d;
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width:600px) {
 
   .mormee-brand-page .mormee-feature-grid article {
-    display: grid;
-    grid-template-columns: 46px minmax(0, 1fr);
-    gap: 6px 12px;
-    text-align: left;
-    padding: 22px 18px;
-  }
-
-  .mormee-brand-page .mormee-feature-grid article span {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    margin: 0;
-    font-size: 24px;
+    grid-template-columns: 48px minmax(0,1fr);
+    padding: 20px 14px;
+    gap: 15px;
   }
 
   .mormee-brand-page .mormee-feature-grid article h3 {
-    grid-column: 2;
     font-size: 18px;
-    margin: 0;
   }
 
   .mormee-brand-page .mormee-feature-grid article p {
-    grid-column: 2;
     font-size: 15px;
   }
+
+  .mormee-brand-page .feature-symbol svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mormee-brand-page .mormee-ingredient-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .mormee-brand-page .mormee-ingredient-grid article {
+    min-height: 155px;
+    padding: 22px 8px;
+  }
+
+  .mormee-brand-page .mormee-ingredient-grid article h3 {
+    font-size: 16px;
+  }
+
+  .mormee-brand-page .mormee-ingredient-grid article p {
+    font-size: 14px;
+  }
+
+  .mormee-brand-page .ingredient-symbol svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mormee-brand-page .mormee-ingredient-grid article:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .mormee-brand-page .morning-visual {
+    margin-top: 32px;
+  }
 }
+
 </style>
 
 </head>
@@ -144,6 +259,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main class="mormee-brand-page">
 
+  <!-- メインビジュアル -->
+
   <section class="brand-single-hero">
     <img
       src="brand-mormee-hero-final.png"
@@ -151,6 +268,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       style="display:block;width:100%;max-width:1200px;height:auto;margin:0 auto;"
     >
   </section>
+
+  <!-- ブランドコンセプト -->
 
   <section class="mormee-intro">
     <div class="mormee-section-wrap">
@@ -167,6 +286,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- 商品コンセプト -->
+
   <section class="mormee-intro">
     <div class="mormee-section-wrap">
 
@@ -182,6 +303,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- 5つのポイント -->
+
   <section class="mormee-features">
     <div class="mormee-section-wrap">
 
@@ -193,62 +316,234 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="mormee-feature-grid">
 
         <article>
-          <span>01</span>
-          <h3>超微細ミスト</h3>
-          <p>ふんわり広がる細かなミストで、肌をやさしく包み込む。</p>
+          <div class="feature-symbol">
+            <span>01</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="10" width="9" height="12" rx="2"/>
+              <path d="M5 10V6h5v4M7 6V3h6M15 4h1M18 2l1-1M18 6h2M21 9h1M15 9l1 1"/>
+            </svg>
+          </div>
+          <div>
+            <h3>超微細ミスト</h3>
+            <p>ふんわり広がる細かなミスト。</p>
+          </div>
         </article>
 
         <article>
-          <span>02</span>
-          <h3>朝10秒の美容習慣</h3>
-          <p>忙しい朝にも取り入れやすい、手軽なうるおいケア。</p>
+          <div class="feature-symbol">
+            <span>02</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="14" r="8"/>
+              <path d="M9 2h6M12 2v4M18 6l2-2M12 10v4l3 2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>朝10秒の美容習慣</h3>
+            <p>忙しい朝にも、手軽にうるおいケア。</p>
+          </div>
         </article>
 
         <article>
-          <span>03</span>
-          <h3>ベタつきにくい</h3>
-          <p>軽やかな使い心地で、朝のスキンケアを快適に。</p>
+          <div class="feature-symbol">
+            <span>03</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 3C13 1 5 7 5 14v5h5c7 0 13-8 10-16Z"/>
+              <path d="M3 21 17 7M9 15h6M12 12V8"/>
+            </svg>
+          </div>
+          <div>
+            <h3>ベタつきにくい</h3>
+            <p>軽やかで心地よい使用感。</p>
+          </div>
         </article>
 
         <article>
-          <span>04</span>
-          <h3>メイク前も、後も</h3>
-          <p>メイク前の保湿にも、メイク後のうるおい補給にも。</p>
+          <div class="feature-symbol">
+            <span>04</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>
+              <path d="M20 2v4M18 4h4M4 18v4M2 20h4"/>
+            </svg>
+          </div>
+          <div>
+            <h3>メイク前も、後も</h3>
+            <p>いつでも手軽にうるおい補給。</p>
+          </div>
         </article>
 
         <article>
-          <span>05</span>
-          <h3>パールのゆらめき</h3>
-          <p>美しいパールの輝きとシアーラベンダーの香りで、朝に小さな楽しさを。</p>
+          <div class="feature-symbol">
+            <span>05</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="15" r="4"/>
+              <path d="M3 15C0 7 5 3 8 5c2-4 6-4 8 0 3-2 8 2 5 10l-5 6H8l-5-6Z"/>
+              <path d="M8 5l2 5M16 5l-2 5M12 3v6"/>
+            </svg>
+          </div>
+          <div>
+            <h3>パールのゆらめき</h3>
+            <p>美しい輝きとシアーラベンダーの香り。</p>
+          </div>
         </article>
 
       </div>
+
+      <!-- 洗面台の商品画像 -->
+
+      <img
+        class="morning-visual"
+        src="brand-mormee-morning.png"
+        alt="忙しい朝に、10秒の美容習慣。洗面台に置いたmormee パールセラムミスト。"
+        loading="lazy"
+      >
+
     </div>
   </section>
+
+  <!-- 美容成分 -->
 
   <section class="mormee-complex">
     <div class="mormee-section-wrap">
+
       <div class="mormee-section-heading">
         <p class="mormee-section-kicker">MORNING BOOST COMPLEX</p>
         <h2>朝の肌を考えた、美容成分</h2>
-        <p>うるおいと肌コンディションを考え、複数の美容成分を組み合わせました。</p>
+        <p>
+          朝の肌にうるおいを届け、肌コンディションを整える。<br>
+          そんな朝のスキンケアを考え、複数の美容成分を組み合わせました。
+        </p>
       </div>
 
       <div class="mormee-ingredient-grid">
-        <article><h3>DNA-Na</h3><p>整肌成分</p></article>
-        <article><h3>ナイアシンアミド</h3><p>整肌・保湿成分</p></article>
-        <article><h3>3種のセラミド</h3><p>セラミドAP / NP / EOP</p></article>
-        <article><h3>ヒアルロン酸</h3><p>保湿成分</p></article>
-        <article><h3>スクワラン</h3><p>エモリエント成分</p></article>
-        <article><h3>CICA</h3><p>ツボクサ由来の整肌成分</p></article>
+
+        <!-- DNA-Na -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 2c0 8 14 12 14 20M19 2c0 8-14 12-14 20"/>
+              <path d="M6 4h12M8 8h8M8 16h8M6 20h12"/>
+            </svg>
+          </div>
+          <h3>DNA-Na</h3>
+          <p>整肌成分</p>
+        </article>
+
+        <!-- ナイアシンアミド -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h3>ナイアシンアミド</h3>
+          <p>整肌・保湿成分</p>
+        </article>
+
+        <!-- カフェイン -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V9Z"/>
+              <path d="M17 10h2a3 3 0 1 1 0 6h-2M7 2v4M11 2v4M15 2v4M2 22h18"/>
+            </svg>
+          </div>
+          <h3>カフェイン</h3>
+        </article>
+
+        <!-- セラミド -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6l9-4Z"/>
+              <path d="M8 12l3 3 5-6"/>
+            </svg>
+          </div>
+          <h3>3種のセラミド</h3>
+          <p>セラミドAP / NP / EOP</p>
+        </article>
+
+        <!-- ヒアルロン酸 -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 2C8 6 3 10 3 15a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/>
+              <path d="M18 3c-1 2-3 4-3 6a3 3 0 0 0 6 0c0-2-2-4-3-6Z"/>
+              <path d="M6 15c0 2 1 3 3 4"/>
+            </svg>
+          </div>
+          <h3>ヒアルロン酸</h3>
+          <p>保湿成分</p>
+        </article>
+
+        <!-- スクワラン -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C9 7 4 11 4 16a8 8 0 0 0 16 0c0-5-5-9-8-14Z"/>
+              <path d="M8 15c0 3 2 5 4 5"/>
+            </svg>
+          </div>
+          <h3>スクワラン</h3>
+          <p>エモリエント成分</p>
+        </article>
+
+        <!-- CICA -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22V11M12 14C3 14 2 7 3 4c6 0 9 4 9 10ZM12 11c0-6 4-9 9-9 1 6-2 10-9 11Z"/>
+              <path d="M6 8l6 6M17 6l-5 7"/>
+            </svg>
+          </div>
+          <h3>CICA</h3>
+          <p>ツボクサ由来の整肌成分</p>
+        </article>
+
+        <!-- スピルリナ -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 5c3-4 6 4 10 0s7 4 10 0M2 12c3-4 6 4 10 0s7 4 10 0M2 19c3-4 6 4 10 0s7 4 10 0"/>
+            </svg>
+          </div>
+          <h3>スピルリナ</h3>
+        </article>
+
+        <!-- ダマスクバラ -->
+
+        <article>
+          <div class="ingredient-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 9C5 7 7 0 12 3c5-3 7 4 0 6ZM15 12c2-7 9-5 6 0 3 5-4 7-6 0ZM12 15c7 2 5 9 0 6-5 3-7-4 0-6ZM9 12c-2 7-9 5-6 0-3-5 4-7 6 0Z"/>
+            </svg>
+          </div>
+          <h3>ダマスクバラ</h3>
+        </article>
+
       </div>
 
-      <p class="mormee-ingredient-note">※配合目的：保湿・整肌等。全成分は商品パッケージをご確認ください。</p>
+      <p class="mormee-ingredient-note">
+        ※配合目的：保湿・整肌等。全成分は商品パッケージをご確認ください。
+      </p>
+
     </div>
   </section>
 
+  <!-- 使用シーン -->
+
   <section class="mormee-scenes">
     <div class="mormee-section-wrap">
+
       <div class="mormee-section-heading">
         <p class="mormee-section-kicker">HOW TO ENJOY</p>
         <h2>いつでも、私のタイミングで。</h2>
@@ -260,8 +555,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div><span>03</span><p>日中の<br>乾燥対策に</p></div>
         <div><span>04</span><p>夜の<br>リラックスタイムに</p></div>
       </div>
+
     </div>
   </section>
+
+  <!-- ブランドメッセージ -->
 
   <section class="mormee-closing">
     <p class="mormee-closing-logo">mormee</p>
