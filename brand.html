@@ -34,46 +34,57 @@
 
 /* mormee ブランドページ専用設定 */
 
+/* 5つのポイント */
+
 .mormee-brand-page .mormee-feature-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  max-width: 850px;
+  grid-auto-rows: auto;
+  gap: 10px;
+  max-width: 750px;
   margin: 0 auto;
   border: none;
   background: transparent;
+  height: auto;
+  min-height: 0;
 }
 
 .mormee-brand-page .mormee-feature-grid article {
   display: grid;
-  grid-template-columns: 80px minmax(0,1fr);
+  grid-template-columns: 65px minmax(0,1fr);
   align-items: center;
-  gap: 24px;
-  padding: 24px 32px;
+  gap: 22px;
+  padding: 16px 24px;
   border: 1px solid #e4dce9;
   background: #ffffff;
   text-align: left;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box;
 }
 
 .mormee-brand-page .feature-symbol {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 4px;
   color: #9074ac;
 }
 
 .mormee-brand-page .mormee-feature-grid article span {
   display: block;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
+  line-height: 1.2;
   color: #80639f;
   margin: 0;
 }
 
 .mormee-brand-page .feature-symbol svg {
-  width: 38px;
-  height: 38px;
+  display: block;
+  width: 40px;
+  height: 40px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -82,19 +93,23 @@
 }
 
 .mormee-brand-page .mormee-feature-grid article h3 {
-  font-size: 21px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 600;
   color: #69517f;
-  line-height: 1.6;
-  margin: 0 0 8px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  margin: 0 0 5px;
 }
 
 .mormee-brand-page .mormee-feature-grid article p {
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.7;
   color: #50505b;
+  letter-spacing: 0.02em;
   margin: 0;
 }
+
+/* 洗面台画像 */
 
 .mormee-brand-page .morning-visual {
   display: block;
@@ -177,9 +192,11 @@
 @media screen and (max-width:600px) {
 
   .mormee-brand-page .mormee-feature-grid article {
-    grid-template-columns: 48px minmax(0,1fr);
-    padding: 20px 14px;
-    gap: 15px;
+    grid-template-columns: 45px minmax(0,1fr);
+    padding: 14px 12px;
+    gap: 14px;
+    height: auto !important;
+    min-height: 0 !important;
   }
 
   .mormee-brand-page .mormee-feature-grid article h3 {
@@ -191,8 +208,8 @@
   }
 
   .mormee-brand-page .feature-symbol svg {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
   }
 
   .mormee-brand-page .mormee-ingredient-grid {
@@ -442,13 +459,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>整肌・保湿成分</p>
         </article>
 
-        <!-- カフェイン -->
+        <!-- カフェイン・コーヒー豆 -->
 
         <article>
           <div class="ingredient-symbol">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V9Z"/>
-              <path d="M17 10h2a3 3 0 1 1 0 6h-2M7 2v4M11 2v4M15 2v4M2 22h18"/>
+              <g transform="rotate(35 7 7)">
+                <ellipse cx="7" cy="7" rx="4" ry="5.5"/>
+                <path d="M7 1.5C3.5 5.5 10.5 8.5 7 12.5"/>
+              </g>
+              <g transform="rotate(35 17 17)">
+                <ellipse cx="17" cy="17" rx="4" ry="5.5"/>
+                <path d="M17 11.5C13.5 15.5 20.5 18.5 17 22.5"/>
+              </g>
             </svg>
           </div>
           <h3>カフェイン</h3>
