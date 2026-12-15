@@ -29,31 +29,91 @@
 
 /* Umiトップページ専用設定 */
 
-/* メイン画像：元のサイズを維持 */
+/* メインビジュアル */
 
 .umi-home-page .hero {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(255,255,255,0.55) 0%,
-      rgba(255,255,255,0.30) 32%,
-      rgba(255,255,255,0.05) 58%,
-      rgba(255,255,255,0) 75%
-    ),
-    url("umi-hero-sunrise.png") !important;
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #ffffff !important;
+  box-sizing: border-box;
+}
 
-  background-size: cover !important;
-  background-position: center bottom !important;
-  background-repeat: no-repeat;
+.umi-home-page .hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.umi-home-page .hero-photo {
+  display: block;
+  width: 100%;
+  max-height: 680px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.umi-home-page .hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.70) 0%,
+    rgba(255,255,255,0.48) 25%,
+    rgba(255,255,255,0.15) 45%,
+    rgba(255,255,255,0) 60%
+  );
+  pointer-events: none;
+}
+
+.umi-home-page .hero-visual {
+  max-width: min(1600px, 1020px);
+}
+
+.umi-home-page .hero-inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 30px 7%;
+  box-sizing: border-box;
+}
+
+.umi-home-page .hero-copy {
+  position: relative;
+  padding: 0;
+}
+
+.umi-home-page .hero-logo {
+  max-width: 220px;
+  height: auto;
 }
 
 .umi-home-page .hero-copy h1 {
   color: #19364b;
-  text-shadow: 0 1px 8px rgba(255,255,255,0.3);
+  font-size: clamp(22px, 3vw, 38px);
+  line-height: 1.7;
+  text-shadow: 0 1px 8px rgba(255,255,255,0.4);
 }
 
 .umi-home-page .hero-copy p {
-  color: #344b5b;
+  color: #19364b;
+  font-size: 15px;
   font-weight: 500;
   line-height: 2;
 }
@@ -61,7 +121,7 @@
 .umi-home-page .hero-copy .btn {
   color: #19364b;
   border-color: #19364b;
-  background: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.40);
 }
 
 .umi-home-page .hero-copy .btn:hover {
@@ -145,22 +205,67 @@
   margin-left: 8px;
 }
 
+/* タブレット対応 */
+
+@media screen and (max-width:900px) {
+
+  .umi-home-page .hero-logo {
+    max-width: 180px;
+  }
+
+  .umi-home-page .hero-inner {
+    padding: 20px 6%;
+  }
+
+  .umi-home-page .hero-copy h1 {
+    font-size: clamp(19px, 3.2vw, 30px);
+  }
+
+  .umi-home-page .hero-copy p {
+    font-size: 13px;
+  }
+}
+
 /* スマートフォン対応 */
 
 @media screen and (max-width:600px) {
 
-  .umi-home-page .hero {
-    background-image:
-      linear-gradient(
-        90deg,
-        rgba(255,255,255,0.72) 0%,
-        rgba(255,255,255,0.40) 50%,
-        rgba(255,255,255,0.08) 100%
-      ),
-      url("umi-hero-sunrise.png") !important;
+  .umi-home-page .hero-visual {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
 
-    background-size: cover !important;
-    background-position: 65% bottom !important;
+  .umi-home-page .hero-photo {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .umi-home-page .hero-visual::after {
+    display: none;
+  }
+
+  .umi-home-page .hero-inner {
+    position: static;
+    display: block;
+    height: auto !important;
+    padding: 30px 24px;
+    background: #f7fafc;
+  }
+
+  .umi-home-page .hero-logo {
+    max-width: 150px;
+  }
+
+  .umi-home-page .hero-copy h1 {
+    font-size: clamp(18px, 5vw, 25px);
+    line-height: 1.8;
+  }
+
+  .umi-home-page .hero-copy p {
+    font-size: 13px;
   }
 
   .umi-home-page .next-brand {
@@ -215,35 +320,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- メインビジュアル -->
 
   <section class="hero">
-    <div class="wrap hero-inner">
 
-      <div class="hero-copy">
+    <div class="hero-visual">
 
-        <img
-          class="hero-logo"
-          src="umi-logo.png"
-          alt="Umi"
-        >
+      <img
+        class="hero-photo"
+        src="umi-hero-sunrise.png"
+        alt="朝日に照らされた青い海と砂浜"
+        fetchpriority="high"
+      >
 
-        <h1>
-          <span>人生を面白くするのに、</span>
-          <span>大きな出来事はいらない。</span>
-        </h1>
+      <div class="wrap hero-inner">
 
-        <div class="gold-line"></div>
+        <div class="hero-copy">
 
-        <p>
-          日常の小さな不便を、心地よさに。<br>
-          何気ない毎日を、ちょっと前向きに。
-        </p>
+          <img
+            class="hero-logo"
+            src="umi-logo.png"
+            alt="Umi"
+          >
 
-        <a class="btn" href="about.html">
-          ABOUT UMI →
-        </a>
+          <h1>
+            <span>人生を面白くするのに、</span>
+            <span>大きな出来事はいらない。</span>
+          </h1>
+
+          <div class="gold-line"></div>
+
+          <p>
+            日常の小さな不便を、心地よさに。<br>
+            何気ない毎日を、ちょっと前向きに。
+          </p>
+
+          <a class="btn" href="about.html">
+            ABOUT UMI →
+          </a>
+
+        </div>
 
       </div>
 
     </div>
+
   </section>
 
   <!-- OUR BRAND -->
