@@ -36,9 +36,11 @@
   display: flex;
   align-items: center;
   width: 100%;
+  max-width: 1200px;
   height: auto !important;
   min-height: 0 !important;
   aspect-ratio: 3 / 2;
+  margin: 0 auto;
   padding: 0;
   box-sizing: border-box;
 
@@ -60,11 +62,12 @@
 .umi-home-page .hero-inner {
   position: relative;
   width: 100%;
+  max-width: 1000px;
   height: auto !important;
   min-height: 0 !important;
   box-sizing: border-box;
-  padding-top: 50px;
-  padding-bottom: 50px;
+  padding: 35px 50px;
+  margin: 0 auto;
 }
 
 .umi-home-page .hero-copy {
@@ -161,7 +164,8 @@
   border-bottom: 1px solid #A995C9;
 }
 
-.umi-home-page .next-brand-link:hover .next-brand-coming {
+.umi-home-page .next-brand-link:hover
+.next-brand-coming {
   color: #80639f;
 }
 
@@ -174,8 +178,7 @@
 @media screen and (max-width:900px) {
 
   .umi-home-page .hero-inner {
-    padding-top: 35px;
-    padding-bottom: 35px;
+    padding: 30px 35px;
   }
 
 }
@@ -206,8 +209,7 @@
   }
 
   .umi-home-page .hero-inner {
-    padding-top: 35px;
-    padding-bottom: 0;
+    padding: 35px 20px 0;
   }
 
   .umi-home-page .hero-copy {
