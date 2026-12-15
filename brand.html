@@ -187,6 +187,95 @@
   margin-top: 24px;
 }
 
+/* 使用シーン */
+
+.mormee-brand-page .mormee-scene-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-auto-rows: auto;
+  max-width: 850px;
+  gap: 14px;
+  margin: 0 auto;
+  height: auto;
+  min-height: 0;
+  border: none;
+  background: transparent;
+}
+
+.mormee-brand-page .mormee-scene-grid .scene-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 22px 12px;
+  background: #ffffff;
+  border: 1px solid #e4dce9;
+  box-sizing: border-box;
+  text-align: center;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.mormee-brand-page .scene-card .scene-number {
+  display: block;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #80639f;
+  margin: 0;
+}
+
+.mormee-brand-page .scene-card .scene-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #9074ac;
+}
+
+.mormee-brand-page .scene-symbol svg {
+  display: block;
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mormee-brand-page .scene-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #69517f;
+  margin: 0;
+}
+
+.mormee-brand-page .scene-card p {
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: #50505b;
+  margin: 0;
+}
+
+/* タブレット対応 */
+
+@media screen and (max-width:800px) {
+  .mormee-brand-page .mormee-scene-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+}
+
 /* スマートフォン対応 */
 
 @media screen and (max-width:600px) {
@@ -241,6 +330,29 @@
 
   .mormee-brand-page .morning-visual {
     margin-top: 32px;
+  }
+
+  .mormee-brand-page .mormee-scene-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .mormee-brand-page .mormee-scene-grid .scene-card {
+    padding: 18px 10px;
+    gap: 8px;
+  }
+
+  .mormee-brand-page .scene-card h3 {
+    font-size: 17px;
+  }
+
+  .mormee-brand-page .scene-card p {
+    font-size: 14px;
+  }
+
+  .mormee-brand-page .scene-symbol svg {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -433,8 +545,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mormee-ingredient-grid">
 
-        <!-- DNA-Na -->
-
         <article>
           <div class="ingredient-symbol">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -446,8 +556,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>整肌成分</p>
         </article>
 
-        <!-- ナイアシンアミド -->
-
         <article>
           <div class="ingredient-symbol">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -458,8 +566,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3>ナイアシンアミド</h3>
           <p>整肌・保湿成分</p>
         </article>
-
-        <!-- カフェイン・コーヒー豆 -->
 
         <article>
           <div class="ingredient-symbol">
@@ -477,8 +583,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3>カフェイン</h3>
         </article>
 
-        <!-- セラミド -->
-
         <article>
           <div class="ingredient-symbol">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -489,8 +593,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3>3種のセラミド</h3>
           <p>セラミドAP / NP / EOP</p>
         </article>
-
-        <!-- ヒアルロン酸 -->
 
         <article>
           <div class="ingredient-symbol">
@@ -504,8 +606,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>保湿成分</p>
         </article>
 
-        <!-- スクワラン -->
-
         <article>
           <div class="ingredient-symbol">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -516,8 +616,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3>スクワラン</h3>
           <p>エモリエント成分</p>
         </article>
-
-        <!-- CICA -->
 
         <article>
           <div class="ingredient-symbol">
@@ -530,8 +628,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>ツボクサ由来の整肌成分</p>
         </article>
 
-        <!-- スピルリナ -->
-
         <article>
           <div class="ingredient-symbol">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -540,8 +636,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <h3>スピルリナ</h3>
         </article>
-
-        <!-- ダマスクバラ -->
 
         <article>
           <div class="ingredient-symbol">
@@ -570,13 +664,84 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="mormee-section-heading">
         <p class="mormee-section-kicker">HOW TO ENJOY</p>
         <h2>いつでも、私のタイミングで。</h2>
+        <p>朝のスキンケアから、日中のうるおい補給まで。</p>
       </div>
 
       <div class="mormee-scene-grid">
-        <div><span>01</span><p>洗顔後の<br>スキンケアに</p></div>
-        <div><span>02</span><p>メイク前の<br>うるおい補給に</p></div>
-        <div><span>03</span><p>日中の<br>乾燥対策に</p></div>
-        <div><span>04</span><p>夜の<br>リラックスタイムに</p></div>
+
+        <!-- 朝の洗顔後 -->
+
+        <article class="scene-card">
+
+          <span class="scene-number">01</span>
+
+          <div class="scene-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 18h20M4 22h16"/>
+              <path d="M6 18a6 6 0 0 1 12 0"/>
+              <path d="M12 3v5M4 8l3 3M20 8l-3 3M2 14h3M19 14h3"/>
+            </svg>
+          </div>
+
+          <h3>朝の洗顔後</h3>
+          <p>いつものスキンケアに、うるおいをプラス。</p>
+
+        </article>
+
+        <!-- メイク前 -->
+
+        <article class="scene-card">
+
+          <span class="scene-number">02</span>
+
+          <div class="scene-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="9" rx="7" ry="8"/>
+              <path d="M12 17v5M8 22h8M8 6l3-3M8 10l5-5"/>
+            </svg>
+          </div>
+
+          <h3>メイク前</h3>
+          <p>メイク前の肌を、手軽に保湿。</p>
+
+        </article>
+
+        <!-- メイク後 -->
+
+        <article class="scene-card">
+
+          <span class="scene-number">03</span>
+
+          <div class="scene-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>
+              <path d="M20 2v4M18 4h4M4 18v4M2 20h4"/>
+            </svg>
+          </div>
+
+          <h3>メイク後</h3>
+          <p>メイクの上から、うるおいとツヤをプラス。</p>
+
+        </article>
+
+        <!-- 日中・外出先 -->
+
+        <article class="scene-card">
+
+          <span class="scene-number">04</span>
+
+          <div class="scene-symbol">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M8 7V4h8v3M2 13h20M10 13v3h4v-3"/>
+            </svg>
+          </div>
+
+          <h3>日中・外出先</h3>
+          <p>乾燥が気になったときに、シュッとひと吹き。</p>
+
+        </article>
+
       </div>
 
     </div>
