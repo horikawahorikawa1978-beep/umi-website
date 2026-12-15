@@ -29,6 +29,91 @@
 >
 
 <link rel="stylesheet" href="style.css?v=20261106-brand-restored">
+
+<style>
+/* mormee ブランドページ専用調整 */
+
+.mormee-brand-page .mormee-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+}
+
+.mormee-brand-page .mormee-feature-grid article {
+  padding: 30px 18px;
+  background: #fff;
+}
+
+.mormee-brand-page .mormee-feature-grid article span {
+  display: block;
+  font-size: 26px;
+  font-weight: 500;
+  color: #9478B5;
+  margin-bottom: 18px;
+}
+
+.mormee-brand-page .mormee-feature-grid article h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #69517F;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  margin: 0 0 14px;
+}
+
+.mormee-brand-page .mormee-feature-grid article p {
+  font-size: 15px;
+  color: #50505B;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+@media screen and (max-width: 900px) {
+  .mormee-brand-page .mormee-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mormee-brand-page .mormee-feature-grid article {
+    border: 1px solid #E4DCE9;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .mormee-brand-page .mormee-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mormee-brand-page .mormee-feature-grid article {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 6px 12px;
+    text-align: left;
+    padding: 22px 18px;
+  }
+
+  .mormee-brand-page .mormee-feature-grid article span {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .mormee-brand-page .mormee-feature-grid article h3 {
+    grid-column: 2;
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .mormee-brand-page .mormee-feature-grid article p {
+    grid-column: 2;
+    font-size: 15px;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -59,15 +144,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main class="mormee-brand-page">
 
- 
   <section class="brand-single-hero">
     <img
       src="brand-mormee-hero-final.png"
       alt="mormee 朝の私を、好きになる。 Good morning, me."
       style="display:block;width:100%;max-width:1200px;height:auto;margin:0 auto;"
     >
-  </section>
-
   </section>
 
   <section class="mormee-intro">
@@ -102,6 +184,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="mormee-features">
     <div class="mormee-section-wrap">
+
       <div class="mormee-section-heading">
         <p class="mormee-section-kicker">FEATURES</p>
         <h2>朝にうれしい、5つのポイント</h2>
@@ -123,7 +206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <article>
           <span>03</span>
-          <h3>ベタつきにくい使用感</h3>
+          <h3>ベタつきにくい</h3>
           <p>軽やかな使い心地で、朝のスキンケアを快適に。</p>
         </article>
 
