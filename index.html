@@ -27,7 +27,9 @@
 
 <style>
 
-/* Umiトップページ専用設定 */
+/* ========================================
+   Umi トップページ専用設定
+======================================== */
 
 /* メインビジュアル */
 
@@ -38,7 +40,7 @@
   max-width: none;
   height: auto !important;
   min-height: 0 !important;
-  margin: 0 auto;
+  margin: 0;
   padding: 0 !important;
   overflow: hidden;
   background: #ffffff !important;
@@ -50,16 +52,20 @@
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
+  overflow: hidden;
 }
 
 .umi-home-page .hero-photo {
   display: block;
   width: 100%;
-  max-height: 680px;
+  max-width: none;
   height: auto;
+  max-height: none;
   object-fit: contain;
-  margin: 0 auto;
+  margin: 0;
 }
+
+/* 文字の読みやすさを調整 */
 
 .umi-home-page .hero-visual::after {
   content: "";
@@ -67,17 +73,15 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(255,255,255,0.70) 0%,
+    rgba(255,255,255,0.68) 0%,
     rgba(255,255,255,0.48) 25%,
-    rgba(255,255,255,0.15) 45%,
-    rgba(255,255,255,0) 60%
+    rgba(255,255,255,0.16) 45%,
+    rgba(255,255,255,0) 65%
   );
   pointer-events: none;
 }
 
-.umi-home-page .hero-visual {
-  max-width: min(1600px, 1020px);
-}
+/* ロゴ・キャッチコピー */
 
 .umi-home-page .hero-inner {
   position: absolute;
@@ -86,42 +90,57 @@
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: none;
+  max-width: 1120px;
   height: 100% !important;
   min-height: 0 !important;
-  margin: 0;
-  padding: 30px 7%;
+  margin: 0 auto;
+  padding: 20px 40px;
   box-sizing: border-box;
 }
 
 .umi-home-page .hero-copy {
   position: relative;
   padding: 0;
+  width: auto;
 }
 
 .umi-home-page .hero-logo {
-  max-width: 220px;
+  display: block;
+  width: clamp(130px, 15vw, 240px);
+  max-width: 240px;
   height: auto;
+  margin-bottom: 22px;
 }
 
 .umi-home-page .hero-copy h1 {
   color: #19364b;
-  font-size: clamp(22px, 3vw, 38px);
-  line-height: 1.7;
+  font-size: clamp(22px, 2.5vw, 42px);
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 0 0 18px;
   text-shadow: 0 1px 8px rgba(255,255,255,0.4);
+}
+
+.umi-home-page .hero-copy h1 span {
+  display: block;
+}
+
+.umi-home-page .gold-line {
+  margin: 0 0 18px;
 }
 
 .umi-home-page .hero-copy p {
   color: #19364b;
-  font-size: 15px;
+  font-size: clamp(12px, 1.1vw, 16px);
   font-weight: 500;
-  line-height: 2;
+  line-height: 1.9;
+  margin: 0 0 20px;
 }
 
 .umi-home-page .hero-copy .btn {
   color: #19364b;
   border-color: #19364b;
-  background: rgba(255,255,255,0.40);
+  background: rgba(255,255,255,0.35);
 }
 
 .umi-home-page .hero-copy .btn:hover {
@@ -129,7 +148,9 @@
   background: #19364b;
 }
 
-/* OUR BRAND */
+/* ========================================
+   OUR BRAND
+======================================== */
 
 .umi-home-page .next-brand {
   padding: 45px 20px;
@@ -205,30 +226,45 @@
   margin-left: 8px;
 }
 
-/* タブレット対応 */
+/* ========================================
+   タブレット対応
+======================================== */
 
-@media screen and (max-width:900px) {
-
-  .umi-home-page .hero-logo {
-    max-width: 180px;
-  }
+@media screen and (max-width:1100px) {
 
   .umi-home-page .hero-inner {
-    padding: 20px 6%;
+    padding: 12px 7%;
+  }
+
+  .umi-home-page .hero-logo {
+    width: clamp(100px, 13vw, 160px);
+    margin-bottom: 12px;
   }
 
   .umi-home-page .hero-copy h1 {
-    font-size: clamp(19px, 3.2vw, 30px);
+    font-size: clamp(18px, 2.5vw, 28px);
+    margin-bottom: 10px;
+  }
+
+  .umi-home-page .gold-line {
+    margin-bottom: 10px;
   }
 
   .umi-home-page .hero-copy p {
-    font-size: 13px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .umi-home-page .hero-copy .btn {
+    padding: 8px 15px;
   }
 }
 
-/* スマートフォン対応 */
+/* ========================================
+   スマートフォン対応
+======================================== */
 
-@media screen and (max-width:600px) {
+@media screen and (max-width:850px) {
 
   .umi-home-page .hero-visual {
     display: flex;
@@ -239,7 +275,6 @@
   .umi-home-page .hero-photo {
     width: 100%;
     height: auto;
-    max-height: none;
     object-fit: contain;
   }
 
@@ -252,20 +287,24 @@
     display: block;
     height: auto !important;
     padding: 30px 24px;
-    background: #f7fafc;
+    background: #f5f9fc;
   }
 
   .umi-home-page .hero-logo {
+    width: 150px;
     max-width: 150px;
+    margin-bottom: 20px;
   }
 
   .umi-home-page .hero-copy h1 {
-    font-size: clamp(18px, 5vw, 25px);
-    line-height: 1.8;
+    font-size: clamp(18px, 5vw, 26px);
+    line-height: 1.75;
+    margin-bottom: 16px;
   }
 
   .umi-home-page .hero-copy p {
     font-size: 13px;
+    margin-bottom: 20px;
   }
 
   .umi-home-page .next-brand {
@@ -297,6 +336,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <header>
+
   <div class="wrap nav">
 
     <a href="index.html">
@@ -313,6 +353,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </nav>
 
   </div>
+
 </header>
 
 <main>
@@ -325,8 +366,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <img
         class="hero-photo"
-        src="umi-hero-sunrise.png"
-        alt="朝日に照らされた青い海と砂浜"
+        src="umi-hero-wide.png"
+        alt="朝日に照らされた青い空と海、波打ち際の砂浜"
         fetchpriority="high"
       >
 
@@ -403,11 +444,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="home-news-heading">
 
         <div>
+
           <p class="home-news-kicker">
             LATEST NEWS
           </p>
 
           <h2>Umiからのお知らせ</h2>
+
         </div>
 
         <a class="home-news-viewall" href="news.html">
