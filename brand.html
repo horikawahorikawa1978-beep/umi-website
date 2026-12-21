@@ -595,6 +595,30 @@
   }
 }
 
+
+/* Align preorder headings and amounts by row, regardless of font size. */
+.mormee-brand-page .reservation-compare {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  grid-template-rows:auto auto; align-items:center; justify-items:center;
+  max-width:470px; column-gap:clamp(8px,3vw,34px); row-gap:6px;
+}
+.mormee-brand-page .reservation-compare > div { display:contents; }
+.mormee-brand-page .reservation-regular > span { grid-column:1; grid-row:1; color:#74637f; }
+.mormee-brand-page .reservation-regular s { grid-column:1; grid-row:2; color:#74637f; line-height:1.2; }
+.mormee-brand-page .reservation-special > span { grid-column:3; grid-row:1; }
+.mormee-brand-page .reservation-special strong { grid-column:3; grid-row:2; }
+.mormee-brand-page .reservation-arrow { grid-column:2; grid-row:2; align-self:center; }
+
+@media screen and (max-width:600px) {
+  .mormee-brand-page .reservation-compare { column-gap:8px; row-gap:5px; }
+  .mormee-brand-page .brand-copy-unit { display:block; text-wrap:balance; }
+  .mormee-brand-page .brand-desktop-break { display:none; }
+  .mormee-brand-page .mormee-complex .mormee-section-heading > p:not(.mormee-section-kicker) {
+    font-size:clamp(13px,3.85vw,15px); line-height:1.85;
+  }
+  .mormee-brand-page .brand-mobile-caption { text-wrap:balance; }
+}
+
 </style>
 
 </head>
@@ -786,9 +810,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         class="morning-visual"
         src="brand-mormee-morning.png" width="850" height="478" decoding="async"
         alt="忙しい朝に、10秒の美容習慣。シュッとひと吹きで、朝のスキンケアをもっと心地よく。洗面台に置いたmormee パールセラムミスト。"
-        loading="lazy"
+        loading="eager" fetchpriority="low"
       >
-      <p class="brand-mobile-caption" aria-hidden="true">忙しい朝に、10秒の美容習慣。<br>シュッとひと吹きで、朝のスキンケアをもっと心地よく。</p>
+      <p class="brand-mobile-caption" aria-hidden="true">忙しい朝に、10秒の美容習慣。<br><span class="brand-copy-unit">シュッとひと吹きで、</span><span class="brand-copy-unit">朝のスキンケアをもっと心地よく。</span></p>
 
     </div>
   </section>
@@ -802,8 +826,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="mormee-section-kicker">MORNING BOOST COMPLEX</p>
         <h2><span class="mormee-heading-unit">朝の肌を考えた、</span><wbr><span class="mormee-heading-unit">美容成分</span></h2>
         <p>
-          朝の肌にうるおいを届け、肌コンディションを整える。<br>
-          そんな朝のスキンケアを考え、複数の美容成分を組み合わせました。
+          <span class="brand-copy-unit">朝の肌にうるおいを届け、</span><span class="brand-copy-unit">肌コンディションを整える。</span><br class="brand-desktop-break">
+          <span class="brand-copy-unit">そんな朝のスキンケアを考え、</span><span class="brand-copy-unit">複数の美容成分を組み合わせました。</span>
         </p>
       </div>
 
