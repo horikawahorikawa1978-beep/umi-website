@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 
-<link rel="stylesheet" href="style.css?v=20261221">
+<link rel="stylesheet" href="style.css?v=20261221-mobile2">
 
 <style>
 
@@ -621,6 +621,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="company.html">COMPANY</a>
       <a class="contact" href="contact.html">CONTACT</a>
     </nav>
+    <details class="mobile-site-menu">
+      <summary aria-label="メニューを開く・閉じる"><span>MENU</span><span class="mobile-menu-icon" aria-hidden="true"></span></summary>
+      <nav aria-label="スマートフォン用メニュー">
+      <a href="about.html">ABOUT</a>
+      <a href="philosophy.html">PHILOSOPHY</a>
+      <a class="is-current" aria-current="page" href="brand.html">BRAND</a>
+      <a href="news.html">NEWS</a>
+      <a href="company.html">COMPANY</a>
+      <a class="contact" href="contact.html">CONTACT</a>
+    </nav>
+    </details>
 
   </div>
 </header>
@@ -640,8 +651,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="brand-reservation" aria-labelledby="reservation-title">
     <div class="brand-reservation-inner">
       <h2 id="reservation-title">2027年1月12日 先行予約開始</h2>
-      <p class="reservation-price">先行予約特別価格 <strong>2,750円</strong>（税込）</p>
-      <p class="reservation-delivery">送料無料 ／ 2027年1月25日より順次発送</p>
+      <div class="reservation-compare">
+        <div class="reservation-regular"><span>通常販売予定価格（税込）</span><s>3,850円</s></div>
+        <span class="reservation-arrow" aria-hidden="true">→</span>
+        <div class="reservation-special"><span>先行予約特別価格（税込）</span><strong>2,750円</strong></div>
+      </div>
+      <p class="reservation-saving">1,100円お得・送料無料</p>
+      <p class="reservation-delivery">2027年1月25日より順次発送</p>
       <a class="mormee-store-button" href="https://mormee.jp/">公式オンラインショップへ <span aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -654,11 +670,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="mormee-section-kicker">MORNING SKINCARE</p>
 
       <img
-        src="brand-mormee-concept.png" width="1671" height="941" decoding="async"
-        alt="忙しい朝も、妥協しない私でいたい。仕事に、家事に、子育てに。朝のスキンケアを、もっと手軽に、もっと心地よく。"
+        class="brand-concept-visual" src="brand-mormee-concept.png" width="1671" height="941" decoding="async"
+        alt="忙しい朝も、妥協しない私でいたい。仕事に、家事に、子育てに。自分の美容にかける時間が少ない朝だからこそ。朝のスキンケアを、もっと手軽に、もっと心地よく。"
         style="display:block;width:100%;height:auto;margin:24px auto 0;"
         loading="lazy"
       >
+      <p class="brand-mobile-caption" aria-hidden="true">仕事に、家事に、子育てに。<br>自分の美容にかける時間が少ない朝だからこそ。<br>朝のスキンケアを、もっと手軽に、もっと心地よく。</p>
 
     </div>
   </section>
@@ -768,9 +785,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img
         class="morning-visual"
         src="brand-mormee-morning.png" width="850" height="478" decoding="async"
-        alt="忙しい朝に、10秒の美容習慣。洗面台に置いたmormee パールセラムミスト。"
+        alt="忙しい朝に、10秒の美容習慣。シュッとひと吹きで、朝のスキンケアをもっと心地よく。洗面台に置いたmormee パールセラムミスト。"
         loading="lazy"
       >
+      <p class="brand-mobile-caption" aria-hidden="true">忙しい朝に、10秒の美容習慣。<br>シュッとひと吹きで、朝のスキンケアをもっと心地よく。</p>
 
     </div>
   </section>
@@ -1004,10 +1022,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         100mL ／ シアーラベンダーの香り
       </p>
 
-      <p class="product-info-price">
-        通常価格 3,850円<small>（税込）</small>
-      </p>
-
       <div class="product-info-divider"></div>
 
       <p class="product-info-debut">
@@ -1026,13 +1040,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           2027年1月12日 先行予約開始
         </h3>
 
-        <p class="campaign-copy">
-          先行予約特別価格 2,750円（税込）
-        </p>
+        <div class="reservation-compare">
+        <div class="reservation-regular"><span>通常販売予定価格（税込）</span><s>3,850円</s></div>
+        <span class="reservation-arrow" aria-hidden="true">→</span>
+        <div class="reservation-special"><span>先行予約特別価格（税込）</span><strong>2,750円</strong></div>
+      </div>
+      <p class="reservation-saving">1,100円お得・送料無料</p>
 
-        <p class="campaign-note">
-          送料無料 ／ 2027年1月25日より順次発送
-        </p>
+        <p class="campaign-note">2027年1月25日より順次発送</p>
 
       </div>
 
@@ -1063,6 +1078,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       alt="mormee。朝の私を、好きになる。忙しい毎日の中に、自分を大切にする、ほんの少しの時間を。小さな朝の変化が、今日をもっと心地よくしてくれる。mormeeで、今日もいい朝。"
       loading="lazy"
     >
+      <p class="brand-mobile-caption" aria-hidden="true">忙しい毎日の中に、<br>自分を大切にする、ほんの少しの時間を。<br>小さな朝の変化が、今日をもっと心地よくしてくれる。<br>mormeeで、今日もいい朝。</p>
 
   </section>
 
