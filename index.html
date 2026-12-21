@@ -50,7 +50,7 @@
 .umi-home-page .hero-visual {
   position: relative;
   width: 100%;
-  max-width: 1600px;
+  max-width: none;
   margin: 0 auto;
   overflow: hidden;
 }
@@ -59,9 +59,10 @@
   display: block;
   width: 100%;
   max-width: none;
-  height: auto;
+  height: clamp(650px, 75vh, 750px);
   max-height: none;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   margin: 0;
 }
 
@@ -232,6 +233,10 @@
 
 @media screen and (max-width:1100px) {
 
+  .umi-home-page .hero-photo {
+    height: clamp(480px, 60vw, 650px);
+  }
+
   .umi-home-page .hero-inner {
     padding: 12px 7%;
   }
@@ -274,8 +279,9 @@
 
   .umi-home-page .hero-photo {
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: clamp(220px, 52vw, 360px);
+    object-fit: cover;
+    object-position: center;
   }
 
   .umi-home-page .hero-visual::after {
