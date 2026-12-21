@@ -1664,3 +1664,144 @@ footer{background:var(--deep);color:#fff;padding:24px 0 14px}
   .privacy-content{padding:35px 0 55px;font-size:15px}
   .privacy-page .contact-kicker{font-size:clamp(24px,7vw,36px);overflow-wrap:anywhere}
 }
+
+
+/* 2026-12-21: responsive navigation and mobile reading refinements */
+.mobile-site-menu { display:none; }
+.brand-mobile-caption { display:none; }
+
+.mormee-brand-page .reservation-compare {
+  display:flex; align-items:center; justify-content:center; gap:clamp(14px,3vw,34px);
+  flex-wrap:wrap; margin:20px auto 14px; color:#69517f;
+}
+.mormee-brand-page .reservation-compare > div {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+.mormee-brand-page .reservation-compare > div > span {
+  font-size:13px; line-height:1.6; letter-spacing:.02em;
+}
+.mormee-brand-page .reservation-regular { color:#74637f; }
+.mormee-brand-page .reservation-regular s { font-size:25px; font-weight:400; }
+.mormee-brand-page .reservation-arrow { font-size:22px; color:#80639f; align-self:center; }
+.mormee-brand-page .reservation-special strong {
+  font-size:clamp(30px,4vw,40px); font-weight:600; line-height:1.2; color:#69517f;
+}
+.mormee-brand-page .reservation-saving {
+  display:inline-block; margin:0 auto 14px; padding:5px 14px;
+  font-size:14px; line-height:1.6; color:#69517f; border:1px solid #cdb9dd;
+  background:#fcfafd;
+}
+.mormee-brand-page .mormee-campaign .campaign-note { margin-top:4px; }
+.mormee-brand-page .mormee-campaign { padding-bottom:26px; }
+
+@media (min-width:601px) and (max-width:800px) {
+  header .nav { align-items:center; }
+  header .navlinks { font-size:10px; gap:12px; }
+  header .navlinks a { line-height:1.5; }
+}
+@media (max-width:600px) {
+  header { padding:12px 0; height:auto; }
+  header .nav { align-items:center; }
+  header .nav-logo { width:104px; }
+  header:has(.mobile-site-menu) .navlinks { display:none; }
+  .mobile-site-menu { display:block; color:var(--deep); }
+  .mobile-site-menu summary {
+    list-style:none; display:flex; align-items:center; gap:12px;
+    min-height:44px; padding:8px 4px 8px 14px; cursor:pointer;
+    font:600 12px/1.3 Arial,sans-serif; letter-spacing:.14em;
+  }
+  .mobile-site-menu summary::-webkit-details-marker { display:none; }
+  .mobile-site-menu summary:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .mobile-menu-icon {
+    display:block; width:24px; height:17px; position:relative;
+    border-top:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+  }
+  .mobile-menu-icon::before {
+    content:""; position:absolute; left:0; right:0; top:calc(50% - .75px);
+    border-top:1.5px solid currentColor;
+  }
+  .mobile-site-menu[open] .mobile-menu-icon { border-color:transparent; }
+  .mobile-site-menu[open] .mobile-menu-icon::before { transform:rotate(45deg); }
+  .mobile-site-menu[open] .mobile-menu-icon::after {
+    content:""; position:absolute; left:0; right:0; top:calc(50% - .75px);
+    border-top:1.5px solid currentColor; transform:rotate(-45deg);
+  }
+  .mobile-site-menu nav {
+    position:absolute; top:100%; left:0; right:0; z-index:30;
+    display:flex; flex-direction:column; overflow:auto; max-height:70vh;
+    padding:10px 22px 20px; background:#fff;
+    border-top:1px solid var(--line); box-shadow:0 12px 22px rgba(6,36,74,.12);
+  }
+  .mobile-site-menu:not([open]) nav { display:none; }
+  .mobile-site-menu nav a {
+    display:flex; align-items:center; min-height:48px; padding:12px 8px;
+    border-bottom:1px solid #edf0f3; font:600 13px/1.5 Arial,sans-serif; letter-spacing:.14em;
+  }
+  .mobile-site-menu nav a.is-current { color:#80639f; }
+  .mobile-site-menu nav a.contact { margin-top:10px; justify-content:center; border:1px solid var(--deep); border-radius:24px; }
+  .footer-links { gap:8px 16px; font-size:11px; }
+  .footer-links a { display:inline-flex; align-items:center; min-height:32px; }
+
+  /* Reuse the approved artwork; expose fine print as readable mobile text. */
+  .mormee-brand-page .brand-single-hero .brand-hero-heading { width:100%; overflow:hidden; }
+  .mormee-brand-page .brand-single-hero img {
+    width:116% !important; max-width:none !important; height:auto !important;
+    margin:0 -8% !important;
+  }
+  .mormee-brand-page .brand-mobile-caption {
+    display:block; max-width:520px; margin:18px auto 0; padding:0 4px;
+    color:#69517f; text-align:center; font-size:14px; line-height:1.85;
+    letter-spacing:.02em; text-wrap:pretty;
+  }
+  .mormee-brand-page .mormee-final-visual .brand-mobile-caption { padding:0 10px; }
+  .mormee-brand-page .mormee-intro { padding:34px 0 38px; }
+  .mormee-brand-page .mormee-features,
+  .mormee-brand-page .mormee-complex,
+  .mormee-brand-page .mormee-scenes { padding:44px 0 48px; }
+  .mormee-brand-page .mormee-section-heading { margin-bottom:26px; }
+  .mormee-brand-page .mormee-section-heading > p:not(.mormee-section-kicker) { font-size:15px; }
+  .mormee-brand-page .mormee-ingredient-grid h3,
+  .mormee-brand-page .mormee-scene-grid h3 { overflow-wrap:anywhere; }
+  .mormee-brand-page .reservation-compare { gap:8px; margin:16px auto 12px; flex-wrap:nowrap; }
+  .mormee-brand-page .reservation-compare > div { min-width:0; flex:1; }
+  .mormee-brand-page .reservation-compare > div > span { font-size:11px; }
+  .mormee-brand-page .reservation-regular s { font-size:21px; }
+  .mormee-brand-page .reservation-special strong { font-size:30px; }
+  .mormee-brand-page .reservation-arrow { font-size:19px; flex:none; }
+  .mormee-brand-page .reservation-saving { font-size:13px; }
+  .mormee-brand-page .mormee-store-button { min-height:52px; font-size:15px; gap:10px; padding:14px 10px; }
+  .mormee-brand-page .mormee-product-info { padding:38px 18px 46px; }
+
+  .about-intro-copy { padding:35px 6vw 32px; }
+  .about-intro h1 { font-size:clamp(25px,7.2vw,33px); }
+  .about-intro-copy p:nth-of-type(1) br,
+  .about-intro-copy p:nth-of-type(3) br { display:none; }
+  .about-intro-copy p { line-height:1.9; }
+  .about-values { padding-bottom:36px; }
+  .about-next .btn { min-height:44px; }
+
+  .philosophy-hero-image { background-position:48% center; }
+  .philosophy-hero h1 { font-size:clamp(29px,8.3vw,36px); }
+  .philosophy-hero-copy { padding-bottom:34px; }
+  .philosophy-copy p { font-size:15px; }
+
+  .company-v2-hero-bg { background-position:42% center; }
+  .company-v2-en { font-size:clamp(31px,9vw,39px); }
+  .company-v2-table>div { grid-template-columns:minmax(0,1fr); gap:6px; padding:16px 0; min-height:0; }
+  .company-v2-table dt { font-size:13px; font-weight:600; }
+  .company-v2-table dd { padding:0; border-left:none; font-size:15px; overflow-wrap:anywhere; }
+  .company-v2-table a { text-decoration:underline; text-underline-offset:3px; }
+
+  .news-filter { gap:8px 14px; font-size:12px; }
+  .news-filter button { min-height:44px; padding:8px 4px; }
+  .news-card-meta { flex-wrap:wrap; gap:8px 12px; }
+  .news-card h2 { line-height:1.7; overflow-wrap:anywhere; }
+  .news-card-more { font-size:12px; }
+  .contact-field input,.contact-field select,.contact-submit button { min-height:44px; }
+  .privacy-content .btn { min-height:44px; }
+}
+@media (max-width:360px) {
+  .mormee-brand-page .reservation-compare > div > span { font-size:10px; }
+  .mormee-brand-page .reservation-regular s { font-size:19px; }
+  .mormee-brand-page .reservation-special strong { font-size:27px; }
+}
