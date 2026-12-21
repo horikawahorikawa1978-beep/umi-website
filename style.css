@@ -1627,3 +1627,40 @@ footer{background:var(--deep);color:#fff;padding:24px 0 14px}
   }
 
 }
+
+
+/* 2026-12-21: site usability and accessibility refinements */
+@media (min-width:851px){
+  .about-intro{grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+  .about-intro-copy{padding:48px clamp(28px,3vw,54px) 48px clamp(36px,5vw,90px)}
+  .about-intro h1{font-size:clamp(28px,2.85vw,44px)}
+  .about-intro h1 span{white-space:normal;overflow-wrap:anywhere}
+}
+.about-intro-copy p:not(.about-belief):not(.about-closing-message){font-size:16px;line-height:1.85}
+.about-next{text-align:center;padding:8px 20px 56px}
+.about-next .btn{font-size:13px;letter-spacing:.07em}
+.about-next .btn:hover{background:var(--deep);color:#fff}
+.brand-hero-heading{margin:0;font-size:inherit;line-height:1}
+.brand-reservation{background:#f3eef8;padding:32px 24px 36px;text-align:center}
+.brand-reservation-inner{max-width:720px;margin:auto;color:#69517f}
+.brand-reservation h2{font-size:clamp(20px,3vw,28px);font-weight:500;line-height:1.6;margin:0 0 10px}
+.brand-reservation .reservation-price{font-size:16px;margin:0 0 8px;line-height:1.7}
+.brand-reservation .reservation-price strong{font-size:25px;font-weight:500}
+.brand-reservation .reservation-delivery{font-size:14px;line-height:1.65;margin:0 0 22px}
+.news-filter button{appearance:none;background:none;border:0;border-bottom:1px solid transparent;padding:8px 0;color:#65778a;font:inherit;letter-spacing:inherit;cursor:pointer;min-height:38px}
+.news-filter button:hover,.news-filter button.is-active{color:var(--deep);border-bottom-color:var(--gold)}
+.news-filter button:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.news-card[hidden],.news-empty[hidden]{display:none!important}
+.news-empty{padding:30px 8px;color:#526f8d;font-size:15px}
+.contact-privacy-note{margin:26px 0 0;font-size:14px;line-height:1.8;color:#526f8d}
+.contact-privacy-note a,.privacy-content a:not(.btn){text-decoration:underline;text-underline-offset:3px;color:var(--deep)}
+.privacy-content{max-width:850px;padding:54px 0 80px;font-size:16px;line-height:1.95;overflow-wrap:anywhere}
+.privacy-content h2{font-size:21px;color:var(--deep);font-weight:500;margin:36px 0 12px;line-height:1.5}
+.privacy-content p{margin:0 0 18px}
+.footer-links .footer-privacy{white-space:nowrap}
+@media(max-width:600px){
+  .about-intro-copy p:not(.about-belief):not(.about-closing-message){font-size:15px}
+  .brand-reservation{padding:26px 20px 30px}
+  .privacy-content{padding:35px 0 55px;font-size:15px}
+  .privacy-page .contact-kicker{font-size:clamp(24px,7vw,36px);overflow-wrap:anywhere}
+}
