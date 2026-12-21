@@ -21,7 +21,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEWS | Umi株式会社</title>
 <meta name="description" content="Umi株式会社のニュース、プレスリリース、ブランド・メディア情報をご案内します。">
-<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://umi-beauty.com/news.html">
+<meta property="og:site_name" content="Umi株式会社">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="NEWS | Umi株式会社">
+<meta property="og:description" content="Umi株式会社のニュース、プレスリリース、ブランド・メディア情報をご案内します。">
+<meta property="og:url" content="https://umi-beauty.com/news.html">
+<meta property="og:image" content="https://umi-beauty.com/umi-hero-wide.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="style.css?v=20261221">
 </head>
 <body>
   
@@ -57,13 +67,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="news-list-section">
     <div class="wrap news-container">
       <div class="news-filter" aria-label="ニュースカテゴリー">
-        <span class="is-active">ALL</span>
-        <span>PRESS RELEASE</span>
-        <span>BRAND</span>
-        <span>MEDIA</span>
+        <button type="button" class="is-active" data-filter="all" aria-pressed="true">ALL</button>
+        <button type="button" data-filter="press" aria-pressed="false">PRESS RELEASE</button>
+        <button type="button" data-filter="brand" aria-pressed="false">BRAND</button>
+        <button type="button" data-filter="media" aria-pressed="false">MEDIA</button>
       </div>
 
-      <article class="news-card">
+      <article class="news-card" data-category="press brand">
         <a href="https://prtimes.jp/main/html/rd/p/000000005.000189914.html" target="_blank" rel="noopener noreferrer">
           <div class="news-card-meta">
             <time datetime="2026-11-06">2026.11.06</time>
@@ -75,7 +85,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </a>
       </article>
 
-      <article class="news-card">
+      <article class="news-card" data-category="press brand">
         <a href="https://prtimes.jp/main/html/rd/p/000000004.000189914.html" target="_blank" rel="noopener noreferrer">
           <div class="news-card-meta">
             <time datetime="2026-09-24">2026.09.24</time>
@@ -87,7 +97,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </a>
       </article>
 
-      <article class="news-card">
+      <article class="news-card" data-category="press">
         <a href="news-20260831.html">
           <div class="news-card-meta">
             <time datetime="2026-08-31">2026.08.31</time>
@@ -98,9 +108,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="news-card-more">READ MORE <b>→</b></div>
         </a>
       </article>
+      <p class="news-empty" role="status" hidden>現在、このカテゴリーのお知らせはありません。</p>
     </div>
   </section>
 </main>
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('.news-filter button')];
+  const cards = [...document.querySelectorAll('.news-card')];
+  const empty = document.querySelector('.news-empty');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const category = button.dataset.filter;
+    buttons.forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('is-active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    let visible = 0;
+    cards.forEach(card => {
+      const match = category === 'all' || card.dataset.category.split(' ').includes(category);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    empty.hidden = visible !== 0;
+  }));
+})();
+</script>
 
 <footer>
   <div class="wrap">
@@ -113,6 +146,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="news.html">NEWS</a>
         <a href="company.html">COMPANY</a>
         <a href="contact.html">CONTACT</a>
+      <a class="footer-privacy" href="privacy.html">PRIVACY POLICY</a>
       </nav>
     </div>
     <div class="copy">© 2026 Umi Inc.</div>
